@@ -1,0 +1,4 @@
+/server_share_back/
+/.env
+/.venv
+/docker-compose.yml
