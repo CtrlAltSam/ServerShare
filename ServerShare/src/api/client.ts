@@ -18,6 +18,16 @@ interface ErrorBody {
   field?: string;
 }
 
+export async function apiGet<TResponse>(path: string): Promise<TResponse> {
+  const response = await fetch(`${API_BASE_URL}${path}`);
+  const data = (await response.json()) as TResponse | ErrorBody;
+  if (!response.ok) {
+    const errorBody = data as ErrorBody;
+    throw new ApiError(errorBody.error ?? "Something went wrong.", response.status, errorBody.field);
+  }
+  return data as TResponse;
+}
+
 export async function apiPost<TResponse>(
   path: string,
   body: unknown,
